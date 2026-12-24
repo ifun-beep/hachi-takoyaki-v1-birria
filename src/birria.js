@@ -67,10 +67,10 @@ function initDip() {
     const font = Math.min((W - 2 * gut) / ink, (H * 0.36) / m.actualBoundingBoxAscent);
     const cap = m.actualBoundingBoxAscent * font;
     const base = (cap - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) * font) / 2 + m.fontBoundingBoxAscent * font;
-    const top = narrow.matches ? copy.offsetTop - cap * 1.5 - 22 : H - Math.max(26, gut * 0.7) - cap;
+    const top = narrow.matches ? copy.offsetTop - font * 118 - 18 : H - Math.max(26, gut * 0.7) - cap;
     words.forEach((w) => {
       const yPos = narrow.matches ? top : top + cap - base;
-      w.style.cssText = `font-size:${font * 100}px;line-height:${cap}px;left:${gut + m.actualBoundingBoxLeft * font}px;top:${yPos}px`;
+      w.style.cssText = `font-size:${font * 100}px;line-height:${narrow.matches ? '1' : `${cap}px`};left:${gut + m.actualBoundingBoxLeft * font}px;top:${yPos}px`;
     });
 
     from = top + cap * 0.86;
