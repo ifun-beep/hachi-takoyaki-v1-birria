@@ -1,0 +1,159 @@
+.menu { background: var(--lilac); color: #2B1245; padding-top: clamp(72px, 9vw, 136px); }
+.menu-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; }
+.menu-top h2 { font-size: clamp(2.8rem, 8vw, 7.5rem); }
+.tabs { display: flex; padding: 6px; border-radius: 99px; background: #fff; }
+.tabs button { min-height: 50px; padding: 8px 24px; border: 0; border-radius: 99px; background: none; font-weight: 900; line-height: 1.15; }
+.tabs button[aria-selected='true'] { background: var(--ube); color: #fff; }
+
+/* takoyaki list with one large round photo */
+.tk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 104px); padding-block: clamp(40px, 5vw, 72px) clamp(72px, 9vw, 136px); }
+.tk-photo { position: sticky; top: calc(50vh - min(19vw, 290px)); align-self: start; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--iron); }
+.tk-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  clip-path: circle(0% at 50% 100%); transition: clip-path .55s ease; z-index: 0;
+}
+.tk-photo img.on { clip-path: circle(120% at 50% 100%); z-index: 1; }
+.tk-list li { padding: 30px 0; border-bottom: 2px solid #2B1245; }
+.tk-list li:first-child { padding-top: 8px; }
+.tk-list li:last-child { border: 0; }
+.tk-list li > img { display: none; }
+.tk-list h3 { font-size: clamp(1.7rem, 3.3vw, 3.1rem); transition: color .2s; }
+.tk-list li.on h3 { color: var(--ginger); }
+.tk-tag { margin: 8px 0 4px; font-weight: 900; }
+.tk-list p { max-width: 50ch; }
+.tk-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; font-weight: 700; }
+
+/* birria */
+.birria { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--ginger); color: var(--kewpie); }
+.birria img { width: 100%; height: 100%; max-height: 780px; object-fit: cover; }
+.birria-copy { align-self: center; padding: clamp(40px, 6vw, 104px) var(--gut) clamp(40px, 6vw, 104px) clamp(24px, 5vw, 88px); }
+.birria h3 { font-size: clamp(2.2rem, 4.7vw, 4.6rem); overflow-wrap: break-word; }
+.birria-tag { margin: 20px 0 8px; font-size: 1.3rem; font-weight: 900; }
+.birria-copy p:not(.birria-tag) { max-width: 42ch; font-size: 1.15rem; }
+.birria .btn { margin-top: 28px; }
+
+/* cloud drinks, photos poured into tumblers */
+.clouds { background: var(--ube); color: #F4E9FF; padding-block: clamp(72px, 8vw, 128px); }
+.clouds-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; }
+.clouds-head h3 { font-size: clamp(2.2rem, 5.2vw, 4.75rem); }
+.clouds-head p { max-width: 34ch; font-size: 1.15rem; }
+.clouds-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 56px); margin-top: clamp(36px, 5vw, 72px); }
+.tumbler {
+  aspect-ratio: 4 / 5; overflow: hidden; border: 6px solid #F4E9FF; border-top-width: 0;
+  border-radius: 10px 10px 90px 90px; transition: border-radius .5s var(--flip);
+}
+.tumbler img { width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); }
+/* crop to one drink each, and lose the watermark in the second photo */
+.clouds-row li:nth-child(2) img { --z: 1.25; transform-origin: 35% 0; }
+.clouds-row li:nth-child(3) img { object-position: 100% 50%; --z: 1.3; transform-origin: 100% 40%; }
+.clouds-row li:hover .tumbler { border-radius: 10px 10px 50% 50% / 10px 10px 30% 30%; }
+.clouds-row h4 { margin: 24px 0 8px; font-size: clamp(1.25rem, 1.75vw, 1.7rem); }
+
+/* catering vault */
+.vault-intro { max-width: 36ch; padding-top: 36px; font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 700; line-height: 1.35; }
+.vault { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 72px) clamp(20px, 2.6vw, 40px); padding-block: clamp(32px, 4vw, 56px) clamp(72px, 9vw, 136px); }
+.vault .pic { position: relative; width: 100%; height: clamp(280px, 38vw, 560px); overflow: hidden; border-radius: 28px; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z, 1)); }
+/* crops out the logo stamped on the photo */
+.v-soba img { --z: 1.22; transform-origin: 20% 0; }
+.vault h3 { margin: 20px 0 6px; font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+.vault p { max-width: 46ch; }
+.v-rolls { grid-column: span 7; } .v-soba { grid-column: span 5; }
+.v-glaze { grid-column: span 5; } .v-tiramisu { grid-column: span 7; }
+.v-round { grid-column: span 6; display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.vault .v-round .pic { flex: none; width: clamp(120px, 17vw, 250px); height: auto; aspect-ratio: 1; border-radius: 50%; }
+.v-round h3 { margin-top: 0; }
+/* no photo yet: the word is stacked and dusted like the dessert */
+.tira { display: flex; flex-direction: column; overflow: hidden; font: 400 clamp(3.4rem, 9.6vw, 9rem)/1 var(--display); }
+.tira span { flex: 1; display: flex; align-items: center; padding-left: 5%; letter-spacing: -.02em; }
+.tira span { position: relative; }
+.tira span:nth-child(1) { flex-grow: 1.15; background: radial-gradient(circle, #2c1206 1px, transparent 1.6px) 0 0 / 7px 7px, linear-gradient(#4A2411, #63341B); color: #FFF1DA; }
+.tira span:nth-child(2) { background: linear-gradient(#FFF6E6, #FBE6C6); color: #5A2E17; padding-left: 30%; }
+.tira span:nth-child(3) { background: linear-gradient(#D09A63, #B97C45); color: #3A1A0A; padding-left: 52%; }
+/* cocoa sifting down onto the cream, coffee soaking up into it */
+.tira span:nth-child(2)::before, .tira span:nth-child(2)::after { content: ''; position: absolute; left: 0; right: 0; }
+.tira span:nth-child(2)::before { top: 0; height: 34%; background: radial-gradient(circle, #6B3A1F 1px, transparent 1.7px) 0 0 / 9px 8px; -webkit-mask: linear-gradient(#000, transparent); mask: linear-gradient(#000, transparent); }
+.tira span:nth-child(2)::after { bottom: 0; height: 20%; background: linear-gradient(transparent, rgb(201 143 87 / .6)); }
+
+@media (max-width: 860px) {
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; padding-inline: 10px; }
+  .tk { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+  .tk-photo { display: none; }
+  .tk-list li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .tk-list li > img { display: block; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
+  .tk-list h3 { font-size: 1.5rem; }
+  .birria { grid-template-columns: minmax(0, 1fr); }
+  .birria img { max-height: 380px; }
+  .birria-copy { padding-inline: var(--gut); }
+  .clouds-row { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .tumbler { aspect-ratio: 1; }
+  .vault > li { grid-column: 1 / -1; }
+  .tira { font-size: 4.2rem; }
+}
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding-top: 32px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-row button { min-height: 46px; padding: 8px 18px; border: 2px solid #2B1245; border-radius: 99px; background: none; font-weight: 900; line-height: 1.15; transition: background-color .2s, color .2s; }
+.filter-row button:hover { background: #fff; }
+.filter-row button[aria-pressed='true'] { background: #2B1245; color: #fff; }
+.filter-count { padding: 6px 16px; border-radius: 99px; background: #fff; font-weight: 900; }
+.filters + .tk[hidden] ~ .birria { margin-top: clamp(32px, 4vw, 56px); }
+.tk-list li.end { border: 0; }
+
+@media (min-width: 600px) and (max-width: 860px) {
+  .tk-list li { grid-template-columns: 168px minmax(0, 1fr); gap: 28px; align-items: center; }
+  .tk-list li > img { width: 168px; height: 168px; }
+  .tk-list h3 { font-size: 2rem; }
+  .birria { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .birria img { max-height: none; }
+  .birria-copy { padding: 40px var(--gut) 40px 32px; }
+  .birria h3 { font-size: 2.1rem; }
+  .clouds-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tumbler { aspect-ratio: 4 / 5; border-radius: 10px 10px 56px 56px; }
+  .vault > li { grid-column: span 6; }
+  .vault > .v-round { display: block; }
+  .vault .v-round .pic { width: 200px; margin-bottom: 20px; }
+}
+@media (max-width: 599px) {
+  .filter-row button { min-height: 44px; padding: 6px 14px; }
+  .filters { padding-top: 22px; }
+}
+@media (max-width: 400px) {
+  .tk-list li { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
+  .tk-list li > img { width: 76px; height: 76px; }
+  .birria h3 { font-size: 1.95rem; }
+}
+.clouds-head p { text-wrap: balance; }
+.tk.solo { align-items: center; }
+.tk.solo .tk-photo { position: relative; top: auto; align-self: center; }
+@media (max-width: 599px) {
+  .tabs button { flex: 1 1 auto; padding-inline: 10px; font-size: .98rem; white-space: nowrap; }
+  .filter-count { padding: 0; background: none; }
+  .tk { padding-top: 12px; }
+}
+
+/* tacos: crops out the logo stamped on the photo, keeps the dip centred */
+.birria { overflow: clip; }
+.birria img { transform: scale(1.32); transform-origin: 25% 0; clip-path: inset(0 18.18% 24.24% 6.06%); }
+
+/* drink names, descriptions and links share the same lines */
+@media (min-width: 600px) {
+  .clouds-row { row-gap: 0; }
+  .clouds-row li { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; justify-items: start; }
+  .clouds-row .tumbler { width: 100%; }
+}
+
+/* touch and hover */
+.tumbler, .vault .pic { transition: transform .45s var(--flip), border-radius .5s var(--flip), box-shadow .35s; }
+.tumbler img, .pic img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.tira span { transition: padding-left .6s var(--flip); }
+@media (hover: hover) {
+  .clouds-row li:hover .tumbler { transform: translateY(-8px); box-shadow: 0 22px 34px -14px rgb(20 4 40 / .7); }
+  .vault li:hover .pic { transform: translateY(-6px); box-shadow: 0 24px 36px -18px rgb(43 18 69 / .6); }
+  .clouds-row li:hover img, .vault li:hover .pic img { transform: scale(calc(var(--z, 1) * 1.05)); }
+  /* the layers slide into line */
+  .vault li:hover .tira span:nth-child(1) { padding-left: 12%; }
+  .vault li:hover .tira span:nth-child(3) { padding-left: 44%; }
+}

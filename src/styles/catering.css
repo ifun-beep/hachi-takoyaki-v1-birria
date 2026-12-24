@@ -1,0 +1,92 @@
+.cater { background: var(--mustard); padding-block: clamp(72px, 9vw, 144px); }
+.est { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.est-num { display: flex; align-items: baseline; gap: 18px; margin-top: 20px; font-weight: 900; font-size: 1.5rem; }
+.est-num output { font: 400 clamp(5.5rem, 14vw, 13rem)/.95 var(--display); letter-spacing: -.04em; color: var(--ginger); }
+
+/* the slider thumb is a takoyaki */
+#est-range { -webkit-appearance: none; appearance: none; width: 100%; height: 56px; margin: 12px 0 0; background: none; cursor: grab; }
+#est-range::-webkit-slider-runnable-track { height: 18px; border-radius: 9px; background: linear-gradient(90deg, var(--ginger) var(--fill, 20%), var(--iron) var(--fill, 20%)); }
+#est-range::-moz-range-track { height: 18px; border-radius: 9px; background: linear-gradient(90deg, var(--ginger) var(--fill, 20%), var(--iron) var(--fill, 20%)); }
+#est-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 54px; height: 54px; margin-top: -18px; border: 0; border-radius: 50%;
+  background: radial-gradient(ellipse 58% 44% at 48% 30%, #4A1607 88%, transparent 92%), radial-gradient(circle at 36% 26%, #FFD37C, #D9882C 55%, #8C400F);
+  box-shadow: 0 4px 0 #6d300a;
+}
+#est-range::-moz-range-thumb {
+  width: 54px; height: 54px; border: 0; border-radius: 50%;
+  background: radial-gradient(ellipse 58% 44% at 48% 30%, #4A1607 88%, transparent 92%), radial-gradient(circle at 36% 26%, #FFD37C, #D9882C 55%, #8C400F);
+}
+.est-scale { display: flex; justify-content: space-between; font-weight: 900; }
+.est fieldset { margin-top: 36px; }
+.est legend { margin: 0; padding: 0 0 14px; font: 400 1.35rem/1.15 var(--display); }
+.picks { display: flex; flex-wrap: wrap; gap: 10px; }
+.pick { position: relative; cursor: pointer; }
+.pick span { display: flex; align-items: center; min-height: 50px; padding: 8px 20px; border: 2px solid var(--iron); border-radius: 99px; font-weight: 700; line-height: 1.2; transition: background-color .2s, color .2s; }
+.pick span:hover { background: #FFE08A; }
+.pick :checked + span { background: var(--iron); color: var(--kewpie); }
+.pick :focus-visible + span { outline: 3px solid var(--ginger); outline-offset: 3px; }
+
+.est-card { padding: clamp(24px, 2.8vw, 44px); border-radius: 28px; background: var(--kewpie); }
+.est-card h3 { font-size: clamp(1.7rem, 2.7vw, 2.6rem); }
+.packs { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; margin: 24px 0; }
+.packs i {
+  width: 74px; height: 39px; padding: 4px; border-radius: 6px; display: none;
+  background: radial-gradient(circle, #F0A840 52%, transparent 60%) content-box 0 0 / 12.5% 25%, var(--iron);
+}
+.packs i.on { display: block; animation: tray .35s var(--flip); }
+@keyframes tray { from { transform: translateY(-18px) scale(.6); opacity: 0; } }
+.est-card li { padding: 12px 0; border-top: 2px solid rgb(30 23 24 / .18); font-weight: 700; }
+.est-card .btn { width: 100%; margin-top: 16px; }
+.fine { margin-top: 14px; font-size: .95rem; }
+
+.quote { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); margin-top: clamp(64px, 8vw, 128px); scroll-margin-top: 40px; }
+.quote-side h2 { font-size: clamp(2rem, 4.2vw, 3.9rem); }
+.quote-side > p { margin-top: 18px; max-width: 40ch; font-size: 1.15rem; }
+.quote-items { margin-top: 36px; }
+.quote-items h3 { margin-bottom: 10px; font-size: 1.35rem; }
+.quote-items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 8px 8px 8px 18px; border-radius: 18px; background: var(--kewpie); font-weight: 700; line-height: 1.35; }
+.quote-items button { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-weight: 900; }
+.quote-items button:hover { background: var(--mustard); }
+.quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.quote-form label, .order label { display: grid; align-content: start; gap: 6px; font-weight: 900; min-width: 0; }
+.quote-form .full, .order .full { grid-column: 1 / -1; }
+.quote-form :is(input, select, textarea), .order :is(input, textarea) {
+  width: 100%; min-height: 54px; padding: 12px 16px; border: 2px solid var(--iron); border-radius: 16px; background: #fff; font-weight: 500;
+}
+.quote-form textarea, .order textarea { resize: vertical; line-height: 1.5; }
+::placeholder { color: #6E6061; opacity: 1; }
+.quote-done { padding: clamp(24px, 3vw, 48px); border-radius: 28px; background: var(--kewpie); outline: 0; }
+.quote-done h3 { font-size: clamp(1.7rem, 3vw, 2.8rem); margin-bottom: 12px; }
+.quote-done pre { margin: 20px 0; padding: 20px; border-radius: 16px; background: #fff; font: 500 1rem/1.55 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+@media (max-width: 860px) {
+  .est, .quote { grid-template-columns: minmax(0, 1fr); }
+  .packs { gap: 5px; }
+  .packs i { width: 42px; height: 23px; }
+}
+@media (max-width: 480px) {
+  .quote-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .est-num { gap: 12px; font-size: 1.25rem; }
+  .est-num output { font-size: 4.75rem; }
+  .pick span { padding-inline: 16px; }
+}
+@media (max-width: 480px) {
+  /* two even columns instead of a ragged stack */
+  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pick span { justify-content: center; height: 100%; padding: 6px 10px; text-align: center; }
+  #est-service .pick:last-child { grid-column: 1 / -1; }
+  .est fieldset { margin-top: 26px; }
+  .est-card { padding: 22px 20px; }
+}
+@media (min-width: 1400px) {
+  /* all four extras on one line */
+  #est-addons { gap: 8px; }
+  #est-addons span { padding-inline: 14px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  #est-addons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #est-addons span { justify-content: center; height: 100%; padding-inline: 6px; text-align: center; }
+}
