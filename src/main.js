@@ -1,5 +1,6 @@
 import { $, $$, onScroll, glideTo } from './util.js';
 import { initPan } from './pan.js';
+import { initBirria } from './birria.js';
 import { initBuilder } from './builder.js';
 import { initMenu } from './menu.js';
 import { initCraft } from './craft.js';
@@ -8,6 +9,7 @@ import { initOrder } from './order.js';
 import { initSchedule } from './schedule.js';
 
 initPan();
+initBirria();
 initBuilder();
 initMenu();
 initCraft();

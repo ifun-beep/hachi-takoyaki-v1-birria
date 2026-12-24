@@ -148,6 +148,14 @@ export const PRESETS = [
 
 /* Order bag names. The same name always lands on the same line in the bag. */
 export const TACOS = 'Hachi Quesabirria Tacos';
+/* What each takoyaki comes with when it is added next to the tacos (always 8 pc) */
+export const TACO_PAIRINGS = {
+  original: { sauce: 'spicy', toppings: ['bonito', 'aonori'] },
+  chizuyaki: { sauce: 'garlic', toppings: ['aonori', 'cheese'] },
+  kaniyaki: { sauce: 'classic', toppings: ['bonito', 'aonori'] },
+  veggieyaki: { sauce: 'classic', toppings: ['aonori'] },
+  loaded: { sauce: 'spicy', toppings: ['bonito', 'aonori'] },
+};
 export const drinkTitle = (name) => `${name} (16 oz, iced)`;
 export const QUICK_ADDS = [
   { label: '+ Quesabirria Tacos', title: TACOS },

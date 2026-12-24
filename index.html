@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Hachi Takoyaki | Edmonton takoyaki truck and catering</title>
-  <meta name="description" content="Takoyaki turned by hand on cast iron by Chef Lineth. Build a box, message us to order, or book the truck across Edmonton, St. Albert, Sherwood Park, Spruce Grove and Leduc." />
+  <title>Hachi Takoyaki | Edmonton takoyaki and quesabirria truck</title>
+  <meta name="description" content="Takoyaki turned by hand on cast iron, and Halal, gluten-free quesabirria tacos with hot consommé. Build a box, message us to order, or book the truck across Edmonton, St. Albert, Sherwood Park, Spruce Grove and Leduc." />
   <meta name="theme-color" content="#D61F3A" />
   <meta property="og:title" content="Hachi Takoyaki, Edmonton" />
   <meta property="og:description" content="Build a box, message us to order, or book the truck." />
@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="/src/styles/story.css" />
   <link rel="stylesheet" href="/src/styles/catering.css" />
   <link rel="stylesheet" href="/src/styles/order.css" />
+  <link rel="stylesheet" href="/src/styles/birria.css" />
 </head>
 <body>
   <a class="skip" href="#builder">Skip to the box builder</a>
@@ -50,6 +51,7 @@
       <img src="./assets/images/brand/hachi-logo-transparent.png" width="983" height="1024" alt="" />
     </a>
     <nav class="head-nav" id="nav" aria-label="Main">
+      <a href="#birria">Birria tacos</a>
       <a href="#builder">Build a box</a>
       <a href="#menu">Menu</a>
       <a href="#craft">The craft</a>
@@ -64,15 +66,79 @@
     <!-- HERO: a cast-iron pan, eight wells, eight letters -->
     <section class="hero" id="hero">
       <div class="hero-pin">
-        <h1 class="sr">Hachi Takoyaki, Edmonton's favorite takoyaki truck since 2021</h1>
+        <h1 class="sr">Hachi Takoyaki, Edmonton's favorite takoyaki truck since 2021, and home of Hachi Quesabirria Tacos</h1>
         <div class="pan" id="pan" aria-hidden="true"></div>
         <div class="hero-foot">
-          <p class="hero-line">Hachi is Japanese for eight. Eight wells, eight letters, and Edmonton's favorite takoyaki since 2021.</p>
-          <p class="hero-rate"><b>5.0 ★</b> rated in Edmonton</p>
+          <p class="hero-line">Hachi is Japanese for eight. <span class="on-wide">Eight wells, eight letters, and </span>Edmonton's favorite takoyaki since 2021. <b>Rated 5.0 ★</b></p>
+          <a class="skillet" href="#birria">
+            <span class="skillet-pan" aria-hidden="true"><span><img src="./assets/images/photos-vibrant/menu-quesabirria.jpg" width="640" height="640" alt="" /></span></span>
+            <span><b>Then there are the birria tacos</b><small>Halal, gluten-free, hot consommé</small></span>
+          </a>
           <div class="hero-cta">
             <a class="btn btn-kewpie" href="#builder">Build your box</a>
             <a class="btn btn-line" href="#catering">Book the truck</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIRRIA: the dip, then a dinner built around the tacos -->
+    <section class="bir" id="birria" aria-labelledby="bir-title">
+      <div class="dip" id="dip">
+        <div class="dip-pin" id="dip-pin">
+          <p class="dip-word" aria-hidden="true"><span>BIRRIA</span></p>
+          <div class="dip-taco" id="dip-taco" aria-hidden="true">
+            <img src="./assets/images/photos-v3/birria-dip-cutout.webp" width="656" height="660" alt="" draggable="false" />
+            <img class="soaked" src="./assets/images/photos-v3/birria-dip-cutout.webp" width="656" height="660" alt="" draggable="false" />
+          </div>
+          <canvas id="dip-canvas" aria-hidden="true"></canvas>
+          <p class="dip-word wet" id="dip-wet" aria-hidden="true"><span>BIRRIA</span></p>
+          <div class="dip-copy" id="dip-copy">
+            <h2 id="bir-title">Hachi Quesabirria Tacos</h2>
+            <p class="dip-tag">Halal &amp; Gluten-Free</p>
+            <p>Slow-braised Halal beef in a crispy crust of melted cheese, griddled golden. Dip it in the steaming consommé, then squeeze the lime.</p>
+            <div class="dip-row">
+              <button class="btn btn-iron" id="dip-order" type="button">Add tacos to bag</button>
+              <button class="btn btn-outline" id="dip-dunk" type="button">Dunk it</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal" id="meal">
+        <div class="wrap">
+          <div class="meal-head">
+            <h2>Dinner in three wells</h2>
+            <p>Start with tacos. Pick your takoyaki and a cloud drink, and it all goes in the bag together.</p>
+          </div>
+          <div class="meal-pan" id="meal-pan" aria-hidden="true">
+            <div class="m-well"><div class="m-turn"><div class="m-face"><img class="m-taco" src="./assets/images/photos-vibrant/menu-quesabirria.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="m-well"><div class="m-turn"><div class="m-face"></div><div class="m-face"></div></div></div>
+            <div class="m-well"><div class="m-turn"><div class="m-face"></div><div class="m-face"></div></div></div>
+          </div>
+          <div class="meal-picks">
+            <div role="group" aria-labelledby="meal-tacos">
+              <h3 id="meal-tacos">Quesabirria tacos</h3>
+              <p class="m-note">With hot consommé and fresh lime</p>
+              <span class="m-step"><button type="button" data-taco="-1" aria-label="Fewer taco orders">−</button><output id="meal-qty" aria-label="Taco orders">1</output><button type="button" data-taco="1" aria-label="More taco orders">+</button></span>
+            </div>
+            <fieldset>
+              <legend>Takoyaki</legend>
+              <p class="m-note" id="meal-tako-note" aria-live="polite"></p>
+              <div class="m-chips" id="meal-tako"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Cloud drink</legend>
+              <p class="m-note" id="meal-drink-note" aria-live="polite"></p>
+              <div class="m-chips" id="meal-drink"></div>
+            </fieldset>
+          </div>
+          <div class="meal-go">
+            <button class="btn btn-mustard" id="meal-add" type="button">Add dinner to bag</button>
+            <button class="btn btn-line" id="meal-quote" type="button">Add tacos to catering quote</button>
+            <button class="link" id="meal-tune" type="button">Change the sauce or box size</button>
+          </div>
+          <p class="meal-fine">Halal and gluten-free describe the tacos. Ask us about anything else in your order.</p>
         </div>
       </div>
     </section>
@@ -120,7 +186,10 @@
             <h3>Hachi Quesabirria Tacos</h3>
             <p class="birria-tag">Halal &amp; Gluten-Free</p>
             <p>Slow-braised Halal beef and crispy melted cheese, griddled golden. Served with steaming rich consommé and fresh lime.</p>
-            <button class="btn btn-kewpie" type="button" data-order-tacos>Order the tacos</button>
+            <div class="birria-row">
+              <button class="btn btn-kewpie" type="button" data-order-tacos>Order the tacos</button>
+              <button class="link" type="button" data-vault="Hachi Quesabirria Tacos">Add to catering quote</button>
+            </div>
           </div>
         </article>
         <div class="clouds">
